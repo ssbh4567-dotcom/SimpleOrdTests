@@ -1,0 +1,27 @@
+Package: SimpleOrdTests
+Type: Package
+Title: Standard and Modified Bootstrap Tests for Simple Ordered Alternatives
+Version: 0.1.0
+Authors@R: 
+    person("Subha", "Halder",
+           email = "sb.halder123456@gmail.com",
+           role = c("aut", "cre"))
+Description: 
+    Provides parametric bootstrap-based testing procedures for detecting
+    simple ordered alternatives in a heteroscedastic one-way ANOVA model.
+    The package implements four distinct testing approaches: the standard
+    mean-based and trend-based tests (which rely on raw sample estimates),
+    alongside their modified counterparts (which utilize Restricted Maximum
+    Likelihood Estimates, or RMLE, under the ordered alternative space). 
+    These test statistics are constructed to evaluate the null hypothesis 
+    of equal means against monotone increasing alternatives. Critical values 
+    and p-values are computed using a parametric bootstrap approach, allowing
+    valid inference under unequal variances and unbalanced sample sizes. 
+    The methods are particularly useful in dose-response studies, toxicology, 
+    and other applications where directional treatment effects are anticipated.
+License: GPL-3
+Encoding: UTF-8
+LazyData: true
+Imports: stats, Iso
+RoxygenNote: 7.3.3
+BuildVignettes: false
