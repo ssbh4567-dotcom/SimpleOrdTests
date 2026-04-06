@@ -104,8 +104,9 @@ Mean_Simp_Ord_test <- function(num_datasets, n, mu, sddv,
 
     for (j in 1:num_datasets) {
       xstar <- rnorm(n = n[j], mean = 0, sd = sqrt(obs_vars[j]))
-      boot_means[j] <- mean(xstar)
-      boot_vars[j]  <- var(xstar)
+      b_mean <- sum(xstar) / n[j]
+      boot_means[j] <- b_mean
+      boot_vars[j]  <- sum((xstar - b_mean)^2) / (n[j] - 1)
     }
 
     adj_stats <- sapply(1:(num_datasets - 1), function(i) {
@@ -240,8 +241,9 @@ Trend_Simp_Ord_test <- function(num_datasets, n, mu, sddv,
 
     for (j in 1:k) {
       xstar <- rnorm(n = n[j], mean = 0, sd = sqrt(obs_vars[j]))
-      boot_means[j] <- mean(xstar)
-      boot_vars[j]  <- var(xstar)
+      b_mean <- sum(xstar) / n[j]
+      boot_means[j] <- b_mean
+      boot_vars[j]  <- sum((xstar - b_mean)^2) / (n[j] - 1)
     }
 
     boot_vars[boot_vars <= 0] <- 1e-8
